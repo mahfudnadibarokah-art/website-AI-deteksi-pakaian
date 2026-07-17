@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionAI — Deteksi Gambar Cerdas dengan AI</title>
+  <meta name="description" content="VisionAI adalah aplikasi web berbasis Teachable Machine dan TensorFlow.js untuk mendeteksi dan mengklasifikasikan gambar secara real-time." />
+
+  <!-- ===================== FAVICON ===================== -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔵</text></svg>" />
+
+  <!-- ===================== GOOGLE FONT: POPPINS ===================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ===================== BOOTSTRAP 5 CSS ===================== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- ===================== BOOTSTRAP ICONS ===================== -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+  <!-- ===================== AOS ANIMATION CSS ===================== -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <!-- ===================== CUSTOM STYLESHEET ===================== -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- =========================================================
+       NAVBAR — Responsive, Glassmorphism, dengan Dark Mode Toggle
+  ========================================================== -->
+  <nav class="navbar navbar-expand-lg fixed-top glass-nav" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">
+        <i class="bi bi-cpu-fill me-2"></i>Vision<span class="text-gradient">AI</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list text-white fs-2"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Tentang AI</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">Cara Kerja</a></li>
+          <li class="nav-item"><a class="nav-link" href="#detect">Deteksi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#history">Riwayat</a></li>
+          <li class="nav-item">
+            <!-- Tombol Dark Mode -->
+            <button id="darkModeToggle" class="btn btn-toggle-mode ms-lg-2" title="Ganti Mode Gelap/Terang">
+              <i class="bi bi-moon-stars-fill"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       HERO SECTION
+  ========================================================== -->
+  <header id="home" class="hero-section d-flex align-items-center">
+    <!-- Bentuk dekoratif blur di background -->
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-6" data-aos="fade-right" data-aos-duration="900">
+          <span class="badge-pill mb-3"><i class="bi bi-stars me-1"></i> Didukung TensorFlow.js</span>
+          <h1 class="display-4 fw-bold mb-3">
+            Kenali Gambar Secara <span class="text-gradient">Instan</span> dengan Kecerdasan Buatan
+          </h1>
+          <p class="lead text-secondary-custom mb-4">
+            VisionAI menggunakan model Machine Learning terlatih untuk mengklasifikasikan gambar
+            langsung dari browser Anda — cepat, akurat, dan tanpa perlu server tambahan.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#detect" class="btn btn-primary-gradient btn-lg">
+              <i class="bi bi-camera-fill me-2"></i>Mulai Deteksi
+            </a>
+            <a href="#how-it-works" class="btn btn-outline-glass btn-lg">
+              <i class="bi bi-play-circle me-2"></i>Lihat Cara Kerja
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-6 mt-5 mt-lg-0" data-aos="fade-left" data-aos-duration="900">
+          <div class="hero-visual-card glass-card p-4 text-center">
+            <i class="bi bi-image-fill hero-icon"></i>
+            <p class="mt-3 mb-0 text-secondary-custom">Model AI siap menganalisis gambar Anda secara real-time</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       ABOUT AI SECTION
+  ========================================================== -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-label">Tentang Teknologi</span>
+        <h2 class="fw-bold">Apa itu <span class="text-gradient">VisionAI</span>?</h2>
+        <p class="text-secondary-custom col-lg-7 mx-auto">
+          VisionAI adalah aplikasi klasifikasi gambar berbasis Machine Learning yang berjalan sepenuhnya
+          di sisi klien (browser), memanfaatkan model yang dilatih menggunakan Google Teachable Machine.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="glass-card feature-card h-100 p-4">
+            <div class="icon-box mb-3"><i class="bi bi-lightning-charge-fill"></i></div>
+            <h5 class="fw-semibold">Cepat & Real-time</h5>
+            <p class="text-secondary-custom mb-0">Prediksi dilakukan langsung di browser tanpa perlu mengunggah data ke server.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="glass-card feature-card h-100 p-4">
+            <div class="icon-box mb-3"><i class="bi bi-shield-lock-fill"></i></div>
+            <h5 class="fw-semibold">Privasi Terjaga</h5>
+            <p class="text-secondary-custom mb-0">Gambar Anda diproses secara lokal, sehingga privasi tetap terlindungi.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="glass-card feature-card h-100 p-4">
+            <div class="icon-box mb-3"><i class="bi bi-graph-up-arrow"></i></div>
+            <h5 class="fw-semibold">Akurasi Tinggi</h5>
+            <p class="text-secondary-custom mb-0">Menampilkan tingkat keyakinan (confidence) untuk setiap kelas prediksi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CARA KERJA SECTION
+  ========================================================== -->
+  <section id="how-it-works" class="section-padding section-alt">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-label">Alur Sistem</span>
+        <h2 class="fw-bold">Cara Kerja <span class="text-gradient">Deteksi AI</span></h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+          <div class="step-card text-center">
+            <div class="step-number">1</div>
+            <i class="bi bi-cloud-arrow-down-fill step-icon"></i>
+            <h6 class="fw-semibold mt-3">Muat Model</h6>
+            <p class="text-secondary-custom small">Model Teachable Machine dimuat via TensorFlow.js</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+          <div class="step-card text-center">
+            <div class="step-number">2</div>
+            <i class="bi bi-upload step-icon"></i>
+            <h6 class="fw-semibold mt-3">Input Gambar</h6>
+            <p class="text-secondary-custom small">Unggah gambar atau gunakan kamera webcam</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+          <div class="step-card text-center">
+            <div class="step-number">3</div>
+            <i class="bi bi-cpu step-icon"></i>
+            <h6 class="fw-semibold mt-3">Proses AI</h6>
+            <p class="text-secondary-custom small">Model menganalisis pola visual pada gambar</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+          <div class="step-card text-center">
+            <div class="step-number">4</div>
+            <i class="bi bi-bar-chart-fill step-icon"></i>
+            <h6 class="fw-semibold mt-3">Hasil Prediksi</h6>
+            <p class="text-secondary-custom small">Menampilkan label & tingkat keyakinan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DETEKSI SECTION — Upload, Webcam, Prediksi
+  ========================================================== -->
+  <section id="detect" class="section-padding">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-label">Coba Sekarang</span>
+        <h2 class="fw-bold">Panel <span class="text-gradient">Deteksi Gambar</span></h2>
+      </div>
+
+      <!-- Loading Progress Model -->
+      <div id="modelLoadingWrapper" class="glass-card p-4 mb-4 mx-auto" style="max-width:600px;" data-aos="fade-up">
+        <div class="d-flex justify-content-between mb-2">
+          <span class="fw-medium"><i class="bi bi-download me-2"></i>Memuat Model AI...</span>
+          <span id="loadingPercentText">0%</span>
+        </div>
+        <div class="progress custom-progress">
+          <div id="modelLoadingBar" class="progress-bar" role="progressbar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="row g-4" id="detectPanel" style="display:none;">
+        <!-- KIRI: Input Gambar -->
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="glass-card p-4 h-100">
+            <ul class="nav nav-pills input-tabs mb-4" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#uploadTab" type="button">
+                  <i class="bi bi-image me-1"></i> Upload Gambar
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#webcamTab" type="button">
+                  <i class="bi bi-webcam me-1"></i> Webcam
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content">
+              <!-- Tab Upload -->
+              <div class="tab-pane fade show active" id="uploadTab">
+                <div id="dropZone" class="drop-zone text-center p-4">
+                  <i class="bi bi-cloud-arrow-up-fill fs-1 mb-2"></i>
+                  <p class="mb-2">Seret & letakkan gambar di sini, atau</p>
+                  <label for="imageInput" class="btn btn-primary-gradient btn-sm">
+                    <i class="bi bi-folder2-open me-1"></i> Pilih File
+                  </label>
+                  <input type="file" id="imageInput" accept="image/*" hidden />
+                </div>
+                <div class="text-center mt-3">
+                  <img id="previewImage" src="" alt="Preview" class="preview-media d-none" />
+                </div>
+              </div>
+
+              <!-- Tab Webcam -->
+              <div class="tab-pane fade" id="webcamTab">
+                <div class="text-center">
+                  <div id="webcamContainer" class="webcam-container mb-3"></div>
+                  <button id="startWebcamBtn" class="btn btn-primary-gradient btn-sm">
+                    <i class="bi bi-camera-video-fill me-1"></i> Aktifkan Webcam
+                  </button>
+                  <button id="stopWebcamBtn" class="btn btn-outline-glass btn-sm d-none">
+                    <i class="bi bi-camera-video-off-fill me-1"></i> Matikan Webcam
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+              <button id="predictBtn" class="btn btn-primary-gradient w-100" disabled>
+                <span id="predictBtnText"><i class="bi bi-magic me-2"></i>Prediksi Sekarang</span>
+                <span id="predictSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+              </button>
+              <button id="resetBtn" class="btn btn-outline-glass">
+                <i class="bi bi-arrow-counterclockwise"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KANAN: Hasil Prediksi -->
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="glass-card p-4 h-100">
+            <h5 class="fw-semibold mb-3"><i class="bi bi-clipboard-data-fill me-2"></i>Hasil Prediksi</h5>
+
+            <div id="resultEmptyState" class="text-center py-5 text-secondary-custom">
+              <i class="bi bi-hourglass-split fs-1 mb-2 d-block"></i>
+              Belum ada gambar yang dianalisis
+            </div>
+
+            <div id="resultContent" class="d-none">
+              <!-- Prediksi Utama -->
+              <div class="top-prediction-box mb-4 text-center">
+                <p class="text-secondary-custom mb-1">Prediksi Teratas</p>
+                <h3 id="topLabel" class="fw-bold text-gradient mb-1">-</h3>
+                <p id="topConfidence" class="fs-5 fw-medium mb-0">0%</p>
+              </div>
+
+              <!-- Seluruh Probabilitas Kelas -->
+              <div id="allPredictions"></div>
+
+              <div class="d-flex gap-2 mt-4">
+                <button id="downloadBtn" class="btn btn-outline-glass w-100">
+                  <i class="bi bi-download me-2"></i>Unduh Hasil (.txt)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       RIWAYAT PREDIKSI SECTION
+  ========================================================== -->
+  <section id="history" class="section-padding section-alt">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-up">
+        <div>
+          <span class="section-label">Log Aktivitas</span>
+          <h2 class="fw-bold mb-0">Riwayat <span class="text-gradient">Prediksi</span></h2>
+        </div>
+        <button id="clearHistoryBtn" class="btn btn-outline-glass btn-sm">
+          <i class="bi bi-trash3-fill me-1"></i> Bersihkan
+        </button>
+      </div>
+
+      <div id="historyEmptyState" class="text-center py-5 text-secondary-custom glass-card" data-aos="fade-up">
+        <i class="bi bi-inbox fs-1 mb-2 d-block"></i>
+        Riwayat prediksi masih kosong
+      </div>
+
+      <div id="historyList" class="row g-3"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="footer-section pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-cpu-fill me-2"></i>Vision<span class="text-gradient">AI</span></h5>
+          <p class="text-secondary-custom">
+            Aplikasi klasifikasi gambar berbasis kecerdasan buatan yang berjalan langsung di browser Anda.
+          </p>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="fw-semibold mb-3">Navigasi</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#about">Tentang AI</a></li>
+            <li><a href="#how-it-works">Cara Kerja</a></li>
+            <li><a href="#detect">Deteksi</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="fw-semibold mb-3">Teknologi</h6>
+          <ul class="list-unstyled footer-links">
+            <li>TensorFlow.js</li>
+            <li>Teachable Machine</li>
+            <li>Bootstrap 5</li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="fw-semibold mb-3">Tentang Model</h6>
+          <p class="text-secondary-custom small mb-0">
+            Model AI pada aplikasi ini dilatih menggunakan Google Teachable Machine dan dijalankan
+            sepenuhnya di sisi klien menggunakan TensorFlow.js.
+          </p>
+        </div>
+      </div>
+      <hr class="footer-divider my-4" />
+      <div class="text-center text-secondary-custom small">
+        &copy; <span id="currentYear"></span> VisionAI. Dibangun dengan HTML5, CSS3, JavaScript ES6 & TensorFlow.js.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       LIBRARIES / SCRIPTS
+  ========================================================== -->
+  <!-- Bootstrap 5 Bundle (termasuk Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- AOS Animation -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- TensorFlow.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+
+  <!-- Teachable Machine Image Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>

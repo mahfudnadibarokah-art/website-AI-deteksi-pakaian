@@ -1,0 +1,599 @@
+/* =====================================================================
+   VISIONAI — CUSTOM STYLESHEET
+   Font: Poppins | Tema: Modern Minimalis, Dominan Biru, Glassmorphism
+===================================================================== */
+
+/* ---------------------------------------------------------------
+   1. CSS VARIABLES (LIGHT & DARK MODE)
+--------------------------------------------------------------- */
+:root {
+  /* Palet warna biru utama */
+  --primary-blue: #2563eb;
+  --primary-blue-light: #3b82f6;
+  --primary-blue-dark: #1d4ed8;
+  --accent-cyan: #06b6d4;
+
+  /* Background & permukaan (Light Mode) */
+  --bg-body: #f4f7fe;
+  --bg-gradient-1: #eef2ff;
+  --bg-gradient-2: #e0f2fe;
+  --text-main: #101828;
+  --text-secondary: #5b6472;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: rgba(37, 99, 235, 0.12);
+
+  --nav-bg: rgba(255, 255, 255, 0.65);
+
+  /* Radius & shadow global */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --shadow-soft: 0 10px 40px rgba(37, 99, 235, 0.1);
+  --shadow-strong: 0 20px 50px rgba(37, 99, 235, 0.18);
+
+  --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Palet warna saat Dark Mode aktif */
+body.dark-mode {
+  --bg-body: #0b1120;
+  --bg-gradient-1: #0f172a;
+  --bg-gradient-2: #111c34;
+  --text-main: #f1f5f9;
+  --text-secondary: #94a3b8;
+
+  --glass-bg: rgba(20, 28, 46, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.35);
+
+  --nav-bg: rgba(11, 17, 32, 0.7);
+}
+
+/* ---------------------------------------------------------------
+   2. GLOBAL RESET & BASE STYLE
+--------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(160deg, var(--bg-gradient-1), var(--bg-gradient-2));
+  color: var(--text-main);
+  transition: var(--transition-smooth);
+  overflow-x: hidden;
+}
+
+.text-secondary-custom {
+  color: var(--text-secondary) !important;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+a {
+  text-decoration: none;
+}
+
+.section-padding {
+  padding: 100px 0;
+}
+
+.section-alt {
+  background: linear-gradient(180deg, transparent, rgba(37, 99, 235, 0.04), transparent);
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--primary-blue);
+  margin-bottom: 8px;
+}
+
+/* ---------------------------------------------------------------
+   3. GLASSMORPHISM CARD (Elemen Signature Desain)
+--------------------------------------------------------------- */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+  box-shadow: var(--shadow-strong);
+  transform: translateY(-4px);
+}
+
+/* ---------------------------------------------------------------
+   4. NAVBAR
+--------------------------------------------------------------- */
+.glass-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: var(--transition-smooth);
+  padding: 14px 0;
+}
+
+.navbar-brand {
+  font-size: 1.4rem;
+  color: var(--text-main) !important;
+}
+
+.nav-link {
+  color: var(--text-main) !important;
+  font-weight: 500;
+  margin: 0 8px;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: var(--primary-blue);
+  transition: var(--transition-smooth);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: var(--primary-blue) !important;
+}
+
+.btn-toggle-mode {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.btn-toggle-mode:hover {
+  background: var(--primary-blue);
+  color: #fff;
+  transform: rotate(20deg);
+}
+
+/* ---------------------------------------------------------------
+   5. HERO SECTION
+--------------------------------------------------------------- */
+.hero-section {
+  min-height: 100vh;
+  position: relative;
+  padding-top: 100px;
+  overflow: hidden;
+}
+
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  z-index: 0;
+  animation: floatBlob 8s ease-in-out infinite;
+}
+
+.blob-1 {
+  width: 420px;
+  height: 420px;
+  background: var(--primary-blue-light);
+  top: -100px;
+  right: -100px;
+}
+
+.blob-2 {
+  width: 350px;
+  height: 350px;
+  background: var(--accent-cyan);
+  bottom: -80px;
+  left: -80px;
+  animation-delay: 2s;
+}
+
+@keyframes floatBlob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(30px) scale(1.08); }
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--primary-blue);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary-gradient {
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan));
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 12px 28px;
+  transition: var(--transition-smooth);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary-gradient:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.4);
+  color: #fff;
+}
+
+.btn-primary-gradient:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-outline-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 12px 28px;
+  transition: var(--transition-smooth);
+}
+
+.btn-outline-glass:hover {
+  background: var(--primary-blue);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.hero-visual-card {
+  border-radius: var(--radius-lg);
+}
+
+.hero-icon {
+  font-size: 5rem;
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pulseIcon 3s ease-in-out infinite;
+}
+
+@keyframes pulseIcon {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ---------------------------------------------------------------
+   6. FEATURE / ABOUT CARDS
+--------------------------------------------------------------- */
+.feature-card {
+  border-radius: var(--radius-md);
+}
+
+.icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--primary-blue), var(--accent-cyan));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* ---------------------------------------------------------------
+   7. CARA KERJA — STEP CARDS
+--------------------------------------------------------------- */
+.step-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 30px 16px;
+  position: relative;
+  transition: var(--transition-smooth);
+  height: 100%;
+}
+
+.step-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-strong);
+}
+
+.step-number {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan));
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-icon {
+  font-size: 2.2rem;
+  color: var(--primary-blue);
+}
+
+/* ---------------------------------------------------------------
+   8. DETEKSI PANEL — Upload, Webcam, Progress
+--------------------------------------------------------------- */
+.custom-progress {
+  height: 10px;
+  border-radius: 50px;
+  background: rgba(37, 99, 235, 0.1);
+  overflow: hidden;
+}
+
+.custom-progress .progress-bar {
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan));
+  transition: width 0.3s ease;
+}
+
+.input-tabs .nav-link {
+  border-radius: var(--radius-sm);
+  color: var(--text-main) !important;
+  font-weight: 500;
+  padding: 8px 18px;
+  margin: 0 4px 0 0;
+  background: transparent;
+}
+
+.input-tabs .nav-link.active {
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan));
+  color: #fff !important;
+}
+
+.drop-zone {
+  border: 2px dashed var(--glass-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  background: rgba(37, 99, 235, 0.03);
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+  border-color: var(--primary-blue);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.drop-zone i {
+  color: var(--primary-blue);
+}
+
+.preview-media,
+.webcam-container video,
+.webcam-container canvas {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.webcam-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+  border-radius: var(--radius-md);
+  background: rgba(37, 99, 235, 0.05);
+  border: 1px dashed var(--glass-border);
+}
+
+.top-prediction-box {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(6, 182, 212, 0.08));
+  border: 1px solid var(--glass-border);
+}
+
+.prediction-row {
+  margin-bottom: 14px;
+}
+
+.prediction-row .label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.prediction-bar-bg {
+  height: 8px;
+  border-radius: 50px;
+  background: rgba(37, 99, 235, 0.1);
+  overflow: hidden;
+}
+
+.prediction-bar-fill {
+  height: 100%;
+  border-radius: 50px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan));
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------------------------------------------------------------
+   9. RIWAYAT PREDIKSI
+--------------------------------------------------------------- */
+.history-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  transition: var(--transition-smooth);
+  height: 100%;
+}
+
+.history-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-strong);
+}
+
+.history-card img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+}
+
+.history-card .history-label {
+  font-weight: 600;
+  color: var(--primary-blue);
+}
+
+.history-card .history-time {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* ---------------------------------------------------------------
+   10. FOOTER
+--------------------------------------------------------------- */
+.footer-section {
+  background: var(--glass-bg);
+  border-top: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  margin-top: 60px;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  transition: var(--transition-smooth);
+}
+
+.footer-links a:hover {
+  color: var(--primary-blue);
+  padding-left: 4px;
+}
+
+.footer-divider {
+  border-color: var(--glass-border);
+}
+
+/* ---------------------------------------------------------------
+   11. LOADING SPINNER (Prediksi)
+--------------------------------------------------------------- */
+#predictSpinner {
+  vertical-align: middle;
+}
+
+/* ---------------------------------------------------------------
+   12. RESPONSIVE — TABLET & MOBILE
+--------------------------------------------------------------- */
+@media (max-width: 991px) {
+  .section-padding {
+    padding: 70px 0;
+  }
+
+  .navbar-collapse {
+    background: var(--nav-bg);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-top: 12px;
+    backdrop-filter: blur(16px);
+  }
+
+  .hero-section {
+    text-align: center;
+  }
+
+  .hero-blob {
+    opacity: 0.25;
+  }
+}
+
+@media (max-width: 767px) {
+  .display-4 {
+    font-size: 2.1rem;
+  }
+
+  .section-padding {
+    padding: 50px 0;
+  }
+
+  .glass-card {
+    border-radius: var(--radius-md);
+  }
+
+  .top-prediction-box h3 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .btn-primary-gradient,
+  .btn-outline-glass {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .d-flex.flex-wrap.gap-3 {
+    flex-direction: column;
+  }
+}
+
+/* ---------------------------------------------------------------
+   13. SCROLLBAR CUSTOM (opsional, estetika)
+--------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-body);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--primary-blue), var(--accent-cyan));
+  border-radius: 10px;
+}
+html{
+    scroll-behavior:smooth;
+}
